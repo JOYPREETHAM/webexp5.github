@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Review Website</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        #reviews { margin-top: 20px; }
+        .review-card { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Movie Review Website</h1>
+    <input type="text" id="movieName" placeholder="Enter Movie Name"><br><br>
+    <textarea id="movieReview" placeholder="Write your review"></textarea><br><br>
+    <button id="addReviewBtn">Add Review</button>
+
+    <div id="reviews"></div>
+
+    <script>
+        const btn = document.getElementById("addReviewBtn");
+        const reviewsDiv = document.getElementById("reviews");
+
+        btn.addEventListener("click", addReview);
+
+        function addReview() {
+            const name = document.getElementById("movieName").value;
+            const review = document.getElementById("movieReview").value;
+
+            if(name && review) {
+                const div = document.createElement("div");
+                div.className = "review-card";
+                div.innerHTML = `<h3>${name}</h3><p>${review}</p>`;
+                reviewsDiv.appendChild(div);
+
+                document.getElementById("movieName").value = "";
+                document.getElementById("movieReview").value = "";
+            } else {
+                alert("Please enter movie name and review!");
+            }
+        }
+    </script>
+</body>
+</html>
